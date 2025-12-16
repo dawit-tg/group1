@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>login</title>
+        <link rel="stylesheet" href="heraricy.css">
+        <style>
+         .header_content{
+              padding: 0;
+              margin:0;
+              height: 100px;
+              background-image: url("devo.png");
+              background-repeat: no-repeat;
+              background-size: cover;
+              height: 150px; 
+            }
+           .header_content  img{
+                width: 90px;
+                height: 60px;
+                border-radius: 50%;
+                margin-left: 40px;
+                margin-bottom: 100px;   
+               
+            }
+         .header_content h1{
+                font-size: 20px;
+                  text-align: center;
+                  font-family:cursive;
+                  color: darkorange;
+                 margin-top: 0px;
+            }
+         .left-side{
+            background-color:rgb(255, 254, 254);
+            width: 18vw;
+            color: white;
+            min-height: 75vh;
+            padding: 15px;
+            overflow-y: auto;
+            border-radius: 0 15px 15px 0;
+            left: 0px;
+            position: fixed;
+            box-shadow: 1px 0px 2px black;
+            margin-bottom: 30%;
+            
+         }
+         .left-side ul ul li a:active  {
+          background-color: green;
+        }
+         
+            .left-side ul {
+                 list-style-type: none;
+               }
+            .left-side input[type="checkbox"] {
+                    display: none;
+             }
+            .left-side label,
+            .left-side a {
+                     display: block;
+                     padding: 10px;
+                     color: black;
+                     text-decoration: none;
+                     cursor: pointer;
+                     transition: background 0.3s;
+                     position: relative;
+                    }
+            .left-side ul ul {
+                      margin-left: 20px;
+                      max-height: 0;
+                      overflow: hidden;
+                      background: chocolate
+                      transition: max-height 0.3s ease;
+                    }
+                    
+        .left-side label:hover,
+        .left-side  a:hover {
+            background: #575757;
+        }
+
+       .left-side a.active {
+            background-color: #1e90ff;
+            font-weight: bold;
+            border-left: 5px solid #00bcd4;
+        }
+
+       .left-side ul ul li a {
+            font-size: 0.95em;
+            background: whitesmoke;
+           box-shadow: 5px 0px 8px black;
+           border-radius: 10px 0 0 0px;
+           padding: 20px;
+        }
+        .left-side input[type="checkbox"]:checked+label+ul {
+            max-height: 500px;
+        }
+
+       .left-side  label::after {
+            content: "▸";
+            position: absolute;
+            right: 20px;
+            transition: transform 0.1s;
+        }
+
+       .left-side input[type="checkbox"]:checked+label::after {
+            transform: rotate(90deg);
+        }
+        .center_content{
+        
+        width: 72vw;
+        min-height: 123vh;
+        margin-left: 23vw;
+        border-radius: 15px 0px  0px 15px;
+        background-position-x: right;
+       }
+       .center_content h1{
+        margin-left: 20%;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        color: rgb(245, 105, 5);
+       }
+       .discreption{
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        text-shadow: 10px 0 10px 10px  black;
+        border-radius: 15px 0 0 15px;
+       }
+      
+       .login{
+        width: 30vw;
+        height: 20vw;
+        border-radius: 50px;
+        box-shadow: 2px 2px 6px 5px rgb(191, 223, 247);
+        margin-left:10%;
+        padding: 20px;
+        font-size: 40px;
+        font-weight: bold;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: aliceblue;
+        text-align: center;
+        
+       }
+        input{
+            font-size: 25px;
+            border-radius: 20px;
+            font-family: 'Times New Roman', Times, serif;
+             margin-top: 70px;
+            border: none;
+        }
+        
+       .home{
+        margin-left: 35px;
+       }
+       
+     </style>
+    </head>
+    <body>
+
+       <header class="header_content">
+             <div class="dropdown">
+               <button class="dropbtn ">menu</button>
+                <div class="dropdown-content">
+                    <a href="#">Logout</a>
+                    <a href="#">Profile</a>
+                    <a href="#">Setting</a>
+                </div>
+             </div>
+               <h1>Digital Library Mangnment System</h1>
+             <div class="logo">
+                 <a class ="imga" href="index1.html"><img src="devo8.png" alt="the image doesen't set"> </a>
+                 
+             </div>
+             
+            
+        </header>
+       <section>
+         <div class="left-side">
+            <div class="home">
+                <a href="index1.html">Home</a>
+                <a href="register_form.html">Registeration </a>
+                <a href="login_form.html">To Read Books </a>
+                <a href="#">Book Borrow</a>
+            </div>
+            <ul>
+                <input type="checkbox" id="menu1">
+                <label for="menu1"> Book Managment</label>
+                <ul>
+                    <li><a href="#">uplod books</a></li>
+                    <li><a href="#">Delate books</a></li>
+                    <li><a href="#">add books</a></li>
+                </ul>    
+            </ul>
+           
+            <ul>
+                <input type="checkbox" id="dashbord">
+                <label for="dashbord">Dashbord</label>
+                <ul>
+                    <li><a href="#">Show Borrowed books</a></li>
+                    <li><a href="#">Reading history</a></li>
+                    <li><a href="#">Admin Dashbord</a></li>
+                </ul>
+           </ul>
+       </div>
+       <div class="center_content">
+        <h1>Login</h1>
+        <div class="login">
+            <form action="search.html">
+                <input type="text" id="username" placeholder="Enter username" required><br>
+                <input type="password" id="password" placeholder="Enter password" required><br>
+                <input type="submit" value="Login" style="background-color: rgb(89, 189, 122); color: white;">
+                <input type="reset" value="clear" style="background-color: rgb(248, 82, 60); color: white;">
+           </form>
+        </div>
+       </div>
+     </section>
+
+       
+
+  </body>
+</html>

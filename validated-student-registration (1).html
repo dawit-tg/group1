@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validated Student Registration</title>
+    <style>
+        /* Keep your shared layout exactly as before */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .layout {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f4f4;
+        }
+
+        header {
+            width: 100vw;
+            height: 6vh;
+            background-color: blue;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-left .logo {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-right {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-menu {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .user-menu .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            margin-right: 8px;
+            border: 2px solid #fff;
+        }
+
+        .user-submenu {
+            position: absolute;
+            right: 0;
+            top: 38px;
+            background: #333;
+            list-style: none;
+            border-radius: 6px;
+            overflow: hidden;
+            min-width: 160px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 100;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        .user-menu:focus-within .user-submenu,
+        .user-menu:hover .user-submenu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .user-submenu li a {
+            display: block;
+            padding: 10px 15px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .user-submenu li a:hover {
+            background: #575757;
+        }
+
+        .content {
+            width: 100vw;
+            margin-top: 10px;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            width: 20%;
+            background: #333;
+            color: white;
+            min-height: 93vh;
+            padding: 15px;
+            overflow-y: auto;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+        }
+
+        .sidebar input[type="checkbox"] {
+            display: none;
+        }
+
+        .sidebar label,
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .sidebar label:hover,
+        .sidebar a:hover {
+            background: #575757;
+        }
+
+        .sidebar a.active {
+            background-color: #1e90ff;
+            font-weight: bold;
+            border-left: 5px solid #00bcd4;
+        }
+
+        .sidebar ul ul li a {
+            font-size: 0.95em;
+            background: #474747;
+        }
+
+        .sidebar ul ul {
+            margin-left: 20px;
+            max-height: 0;
+            overflow: hidden;
+            background: #474747;
+            transition: max-height 0.3s ease;
+        }
+
+        .sidebar input[type="checkbox"]:checked+label+ul {
+            max-height: 500px;
+        }
+
+        .sidebar label::after {
+            content: "▸";
+            position: absolute;
+            right: 20px;
+            transition: transform 0.3s;
+        }
+
+        .sidebar input[type="checkbox"]:checked+label::after {
+            transform: rotate(90deg);
+        }
+
+        .center {
+            width: 79%;
+            margin-left: 21%;
+            padding: 20px;
+            min-height: 93vh;
+            background-color: bisque;
+            border-radius: 15px 0 0 15px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 40px auto;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e90ff;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid black;
+            border-radius: 6px;
+        }
+
+        input[readonly] {
+            background-color: #f0f0f0;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9em;
+            min-height: 20px;
+        }
+
+        button {
+            margin-top: 15px;
+            background: #1e90ff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 45%;
+            font-size: 1em;
+        }
+
+        button:hover {
+            background: #0078d7;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .success-message {
+            color: green;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="layout">
+        <header>
+            <div class="header-left">
+                <a href="index.html" class="logo">🏠 My Website</a>
+            </div>
+            <div class="header-right">
+                <div class="user-menu" tabindex="0">
+                    <img src="images/avatar.png" alt="User Avatar" class="avatar">
+                    <span class="user-name">John Doe ▾</span>
+                    <ul class="user-submenu">
+                        <li><a href="#">Profile</a></li>
+                        <li><a href="#">Settings</a></li>
+                        <li><a href="#">Change Password</a></li>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+            <div class="sidebar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                     <li>
+                        <input type="checkbox" id="menu1">
+                        <label for="menu1">Courses</label>
+                        <ul>
+                            <li><a href="#">Math</a></li>
+                            <li><a href="#">Science</a></li>
+                            <li><a href="#">History</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Profile</a></li>
+                    <li>
+                        <input type="checkbox" id="menu2">
+                        <label for="menu2">E-Commerce</label>
+                        <ul>
+                            <li><a href="#">Products</a></li>
+                            <li><a href="#">Orders</a></li>
+                            <li><a href="#">Customers</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="menu3">
+                        <label for="menu3">Education</label>
+                        <ul>
+                            <li><a href="validated-student-registration.html" class="active">Students</a></li>
+                            <li><a href="#">Teachers</a></li>
+                            <li><a href="#">Classes</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="center">
+                <div class="form-container">
+                    <h2>Student Registration</h2>
+                    <!-- The novalidate attribute prevents the browser's built-in form validation -->
+                    <form id="studentForm" novalidate>
+                        <label for="studentId">Student ID:</label>
+                        <input type="text" id="studentId">
+                        <div class="error" id="studentIdError"></div>
+
+                        <label for="fullname">Full Name:</label>
+                        <input type="text" id="fullname">
+                        <div class="error" id="fullnameError"></div>
+
+                        <label for="email">Email:</label>
+                        <input type="email" id="email">
+                        <div class="error" id="emailError"></div>
+
+                        <label for="phone">Phone Number:</label>
+                        <input type="text" id="phone">
+                        <div class="error" id="phoneError"></div>
+
+                        <label for="dob">Date of Birth:</label>
+                        <input type="date" id="dob">
+                        <div class="error" id="dobError"></div>
+
+                        <label>Gender:</label>
+                        <select id="gender">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <div class="error" id="genderError"></div>
+
+                        <label for="department">Department:</label>
+                        <select id="department">
+                            <option value="default">Select department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Systems">Information Systems</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="Accounting">Accounting</option>
+                        </select>
+                        <div class="error" id="departmentError"></div>
+
+                        <label for="yearLevel">Year Level:</label>
+                        <select id="yearLevel">
+                            <option value="">---Select year---</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                        <div class="error" id="yearLevelError"></div>
+
+                        <label for="country">Country:</label>
+                        <input type="text" id="country">
+                        <div class="error" id="countryError"></div>
+
+                        <label for="city">City:</label>
+                        <input type="text" id="city">
+                        <div class="error" id="cityError"></div>
+
+                        <label for="address">Address:</label>
+                        <input type="text" id="address">
+                        <div class="error" id="addressError"></div>
+
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" readonly>
+                        <div class="error" id="ageError"></div>
+
+                        <label for="password">Password:</label>
+                        <input type="password" id="password">
+                        <div class="error" id="passwordError"></div>
+
+                        <label for="confirmPassword">Confirm Password:</label>
+                        <input type="password" id="confirmPassword">
+                        <div class="error" id="confirmPasswordError"></div>
+
+                        <div class="button-container">
+                            <button type="reset">Reset</button>
+                            <button type="submit">Register</button>
+                        </div>
+
+                        <div class="success-message" id="successMessage">
+                            Registration successful!
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <script>
+        // This is a helper function to calculate age from date of birth
+        function calculateAge(dob) {
+            const today = new Date();
+            const birthDate = new Date(dob);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            // Adjust age if birthday hasn't occurred this year yet
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            return age;
+        }
+
+        // Event listener for date of birth field
+        document.getElementById('dob').addEventListener('change', function () {
+            const dob = this.value;
+            const ageField = document.getElementById('age');
+
+            if (dob) {
+                const age = calculateAge(dob);
+                ageField.value = age;
+
+                // Validate if student is at least 16 years old
+                if (age < 16) {
+                    document.getElementById('dobError').textContent = "Student must be at least 16 years old!";
+                } else {
+                    document.getElementById('dobError').textContent = "";
+                }
+            } else {
+                ageField.value = "";
+            }
+        });
+
+        document.getElementById("studentForm").addEventListener("submit", function (e) {
+            e.preventDefault(); //Why we use this line?
+
+            // Handle each form field values in constants
+            const studentId = document.getElementById("studentId").value.trim();
+            const fullname = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const dob = document.getElementById("dob").value.trim();
+            const gender = document.getElementById("gender").value.trim();
+            const department = document.getElementById("department").value.trim();
+            const yearLevel = document.getElementById("yearLevel").value.trim();
+            const country = document.getElementById("country").value.trim();
+            const city = document.getElementById("city").value.trim();
+            const address = document.getElementById("address").value.trim();
+            const age = document.getElementById("age").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            // Clear previous error messages
+            document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+            // Declare flag controller as error tracker
+            let valid = true;
+
+            // Validate Student ID
+            const idPattern = /^wdu/i;
+            if (studentId === "") {
+                document.getElementById("studentIdError").textContent = "Student ID is required!";
+                valid = false;
+            } else if (studentId.length !== 9) {
+                document.getElementById("studentIdError").textContent = "Student ID must be exactly 9 characters!";
+                valid = false;
+            } else if (!idPattern.test(studentId)) {
+                document.getElementById("studentIdError").textContent = "Student ID must start with 'wdu'!";
+                valid = false;
+            }
+
+            // Validate full name
+            if (fullname === "") {
+                document.getElementById("fullnameError").textContent = "Full name is required!";
+                valid = false;
+            } else if (fullname.length < 3) {
+                document.getElementById("fullnameError").textContent = "Name must be at least 3 characters long!";
+                valid = false;
+            } else if (fullname.length > 30) {
+                document.getElementById("fullnameError").textContent = "Name must be at most 30 characters long!";
+                valid = false;
+            }
+
+            // Validate email
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (email === "") {
+                document.getElementById("emailError").textContent = "Email is required!";
+                valid = false;
+            } else if (!emailPattern.test(email)) {
+                document.getElementById("emailError").textContent = "Invalid email format!";
+                valid = false;
+            }
+
+            // Validate phone
+            const phonePattern = /^\+251[0-9]{9}$/;
+            if (phone === "") {
+                document.getElementById("phoneError").textContent = "Phone number is required!";
+                valid = false;
+            } else if (!phonePattern.test(phone)) {
+                document.getElementById("phoneError").textContent = "Phone must be in format: +251 followed by 9 digits!";
+                valid = false;
+            }
+
+            // Validate date of birth
+            if (dob === "") {
+                document.getElementById("dobError").textContent = "Date of birth is required!";
+                valid = false;
+            } else {
+                const age = calculateAge(dob);
+                if (age < 16) {
+                    document.getElementById("dobError").textContent = "Student must be at least 16 years old!";
+                    valid = false;
+                }
+            }
+
+            // Validate gender
+            if (gender === "") {
+                document.getElementById("genderError").textContent = "Gender is required!";
+                valid = false;
+            }
+
+            // Validate department
+            if (department === "default") {
+                document.getElementById("departmentError").textContent = "Department is required!";
+                valid = false;
+            }
+
+            // Validate year level
+            if (yearLevel === "") {
+                document.getElementById("yearLevelError").textContent = "Year level is required!";
+                valid = false;
+            }
+
+            // Validate country
+            if (country === "") {
+                document.getElementById("countryError").textContent = "Country is required!";
+                valid = false;
+            }
+
+            // Validate city
+            if (city === "") {
+                document.getElementById("cityError").textContent = "City is required!";
+                valid = false;
+            }
+
+            // Validate address
+            if (address === "") {
+                document.getElementById("addressError").textContent = "Address is required!";
+                valid = false;
+            }
+
+            // Validate age
+            if (age === "") {
+                document.getElementById("ageError").textContent = "Age is required! Please select date of birth.";
+                valid = false;
+            } else if (parseInt(age) < 16) {
+                document.getElementById("ageError").textContent = "Student must be at least 16 years old!";
+                valid = false;
+            }
+
+            // Validate password
+            if (password === "") {
+                document.getElementById("passwordError").textContent = "Password is required!";
+                valid = false;
+            } else if (password.length < 8) {
+                document.getElementById("passwordError").textContent = "Password must be at least 8 characters long!";
+                valid = false;
+            }
+
+            // Validate confirm password
+            if (confirmPassword === "") {
+                document.getElementById("confirmPasswordError").textContent = "Please confirm your password!";
+                valid = false;
+            } else if (password !== confirmPassword) {
+                document.getElementById("confirmPasswordError").textContent = "Passwords do not match!";
+                valid = false;
+            }
+
+            // If all validations pass
+            if (valid) {
+                document.getElementById("successMessage").style.display = "block";
+                setTimeout(() => {
+                    document.getElementById("successMessage").style.display = "none";
+                    e.target.reset();
+                }, 3000);
+            }
+        });
+
+        // Reset form handler
+        document.getElementById("studentForm").addEventListener("reset", function () {
+            document.querySelectorAll(".error").forEach(el => el.textContent = "");
+            document.getElementById("successMessage").style.display = "none";
+        });
+    </script>
+</body>
+
+</html>

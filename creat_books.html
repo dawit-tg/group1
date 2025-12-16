@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> creat_book</title>
+        <link rel="stylesheet" href="heraricy.css">
+        <style>
+        *{
+          margin: 0;
+          padding: 0;
+          box-sizing:border-box;
+         }
+         .header_content{
+              width: 100%;
+              height: 140px;
+             background-color: whitesmoke;
+              background-repeat: no-repeat;
+             
+            }
+           .header_content  img{
+                width: 70px;
+                height: 60px;
+                border-radius: 50%;
+                margin-left: 10px;
+                margin-bottom: 100px; 
+                background-size: cover; 
+              
+            }
+         .header_content h1{
+                font-size: 20px;
+                  text-align: center;
+                  font-family:cursive;
+                  color: darkorange;
+                 margin-top: 0px;
+            }
+         .left-side{
+            background-color:white;
+            width: 18vw;
+            color: white;
+            min-height: 78vh;
+            padding: 15px;
+            overflow-y: auto;
+            border-radius: 0 15px 15px 0;
+            left: 0px;
+            position: fixed;
+             box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30%;
+           
+            
+         }
+         .left-side ul ul li a:active  {
+          background-color: green;
+        }
+         
+            .left-side ul {
+                 list-style-type: none;
+               }
+            .left-side input[type="checkbox"] {
+                    display: none;
+             }
+            .left-side label,
+            .left-side a {
+                     display: block;
+                     padding: 10px;
+                     color: black;
+                     text-decoration: none;
+                     cursor: pointer;
+                     transition: background 0.3s;
+                     position: relative;
+                    }
+            .left-side ul ul {
+                      margin-left: 20px;
+                      max-height: 0;
+                      overflow: hidden;
+                      background: chocolate
+                      transition: max-height 0.3s ease;
+                    }
+                    
+        .left-side label:hover,
+        .left-side  a:hover {
+            background: #575757;
+        }
+
+       .left-side a.active {
+            background-color: #1e90ff;
+            font-weight: bold;
+            border-left: 5px solid #00bcd4;
+        }
+
+       .left-side ul ul li a {
+            font-size: 0.95em;
+            background: whitesmoke;
+           box-shadow: 5px 0px 8px black;
+           border-radius: 10px 0 0 0px;
+           padding: 20px;
+        }
+        .left-side input[type="checkbox"]:checked+label+ul {
+            max-height: 500px;
+        }
+
+       .left-side  label::after {
+            content: "▸";
+            position: absolute;
+            right: 20px;
+            transition: transform 0.1s;
+        }
+
+       .left-side input[type="checkbox"]:checked+label::after {
+            transform: rotate(90deg);
+        }
+
+       .center_content{
+        width: 72vw;
+        margin-left: 23vw;
+        border-radius: 15px 0px  0px 15px;
+        background-position-x: right;
+   
+       
+        margin-top: 2vw;
+       }
+       .center_content h2{
+        text-align: center;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        color: rgb(245, 105, 5);
+       }
+
+       .center_content img{
+        width: 28vw;
+        height: 20vw;
+        box-shadow: 1px 0px 5px grey;
+        margin:10px 30px 50px 0px;
+        padding: 40px 30px 30px 0px;
+        border-radius: 15px 0 0 15px;
+        margin-top: 20vw;
+       }
+     .center_content h1{
+        font-size: 40px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: dodgerblue;
+        margin-left: 15vw;
+       }
+        
+      form{
+        width: 40vw;
+        height: 30vw;
+        border: 1px solid;
+        font-size: 20px;
+        border-radius: 30px;
+        font-size: 40px;
+        text-align: center;
+        border: none;
+         box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+       
+        }
+        form input[type="text"]{
+            width: 50%;
+            font-size: 20px;
+            margin: 40px;
+            border: none;
+            border-radius: 20px;
+            padding :5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+        form input[type="submit"]{
+            background-color:rgb(8, 211, 93) ;
+            width: 100px;
+            height: 40px;
+            border-radius: 30px;
+            font-size: 30px;
+            border: none;
+            margin :30px;
+        }
+       form input[type="reset"]{
+        background-color: rgba(255, 0, 0, 0.637);
+         width: 100px;
+         height: 40px;
+          border-radius: 30px;
+          font-size: 30px;
+          border: none;
+          margin :30px;
+       }
+
+      
+      
+       
+    
+       
+      </style>
+    </head>
+    <body>
+        <header class="header_content">
+             <div class="dropdown">
+               <button class="dropbtn ">menu</button>
+                <div class="dropdown-content">
+                    <a href="#">Logout</a>
+                    <a href="#">Profile</a>
+                    <a href="#">Setting</a>
+                </div>
+             </div>
+               <h1>Digital Library Mangnment System</h1>
+             <div class="logo">
+                 <a class ="imga" href="index1.html"><img src="devo8.png" alt="the image doesen't set"> </a>
+                 
+             </div>
+             
+            
+        </header>
+        <section>
+          <div class="left-side">
+               <div class="home">
+                <a href="index1.html">Home</a>
+                <a href="register_form.html">Registeration </a>
+                <a href="book_list.html">Books</a>
+             </div>
+                <ul>
+                  <input type="checkbox" id="dashbord">
+                  <label for="dashbord">Dashbord</label>
+                  <ul>
+                    <li><a href="#">Show Borrowed books</a></li>
+                    <li><a href="#">Reading history</a></li>
+                    <li><a href="#">Admin Dashbord</a></li>
+                  </ul>
+               </ul>
+       </div>
+       
+       <div class="center_content">
+        <h1>Creat Books</h1>
+        <form >
+          <input type="text" placeholder="Enter Username..." required><br>
+          <input type="text" placeholder=" Enter password..." required><br>
+          <input type="text"  placeholder="Enter Book_id..." required><br>
+          <input type="submit" value="submit">
+          <input type="reset" value="clear">
+        </form>
+   
+       </div>
+    </section>
+  </body>
+</html>

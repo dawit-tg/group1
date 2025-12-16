@@ -1,0 +1,293 @@
+Skip to content
+Chat history
+
+
+You said:
+borrow.html
+File
+please give me only borrow page in simple code
+ChatGPT said:
+
+Thought for a few seconds
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Borrow — Simple Digital Library</title>
+  <style>
+    :root{--bg:#f4f6fb;--card:#fff;--accent:#2b7cff;--muted:#6b7280}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Arial, sans-serif}
+    body{margin:0;background:var(--bg);color:#111;padding:24px}
+    .wrap{max-width:900px;margin:0 auto}
+    header h1{margin:0 0 12px;font-size:20px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text],select,input[type=password]{width:100%;padding:10px;border:1px solid #e6e9ef;border-radius:6px}
+    button{cursor:pointer;border:0;padding:10px 12px;border-radius:6px;font-weight:600}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{background:#eef2ff;color:var(--accent)}
+    .book-list{display:grid;gap:8px;margin-top:8px}
+    .book{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px;border-radius:6px;border:1px solid #eef2ff}
+    .book .meta{font-size:14px}
+    .small{font-size:12px;color:var(--muted)}
+    ul.borrowed{list-style:none;padding:0;margin:0}
+    ul.borrowed li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #f0f2f6}
+    .muted{color:var(--muted)}
+    .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Borrow a Book — Simple Page</h1>
+      <p class="small muted">Select a book from the list and submit the borrow form. (Client-side demo only.)</p>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: Borrow form + available books -->
+      <div>
+        <div class="card">
+          <div class="top-row">
+            <strong>Borrow Form</strong>
+            <span class="small muted" id="count-info">Borrowed: 0 / 5</span>
+          </div>
+
+          <form id="borrow-form" autocomplete="off">
+            <label for="user-id">User ID</label>
+            <input id="user-id" type="text" placeholder="e.g. alice01" required>
+
+            <label for="password" style="margin-top:10px">Password (confirm)</label>
+            <input id="password" type="password" placeholder="enter password" required>
+
+            <label for="book-id" style="margin-top:10px">Book ID</label>
+            <input id="book-id" type="text" placeholder="Choose from the list or type ID" required>
+
+            <label for="length" style="margin-top:10px">Borrow length</label>
+            <select id="length">
+              <option value="7">7 days</option>
+              <option value="14" selected>14 days (standard)</option>
+              <option value="21">21 days</option>
+            </select>
+
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <button class="btn-primary" type="submit">Submit Borrow</button>
+              <button type="button" id="clear" class="btn-ghost">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <strong>Available Books</strong>
+          <div id="book-list" class="book-list" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Borrowed books -->
+      <div>
+        <div class="card">
+          <strong>My Borrowed Books</strong>
+          <p class="small muted" style="margin:8px 0 12px">Click Return to return a borrowed book.</p>
+          <ul id="borrowed-list" class="borrowed">
+            <li class="small muted">No books borrowed yet.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <strong>Rules</strong>
+          <ul style="padding-left:16px;margin-top:8px">
+            <li class="small">Max 5 books</li>
+            <li class="small">Late returns not enforced in demo</li>
+            <li class="small">This is client-side example only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple in-memory demo data
+    const books = [
+      { id: "BK1001", title: "The Great Gatsby", author: "F. Scott Fitzgerald", available: true },
+      { id: "BK1002", title: "1984", author: "George Orwell", available: true },
+      { id: "BK1003", title: "Pride & Prejudice", author: "Jane Austen", available: true },
+      { id: "BK1004", title: "The Hobbit", author: "J.R.R. Tolkien", available: true },
+      { id: "BK1005", title: "Moby-Dick", author: "Herman Melville", available: true }
+    ];
+
+    // simple user store (demo): password must be same for any user for this demo
+    const demoPassword = "pass"; // change if desired
+
+    // state
+    let currentUser = null; // will store { userId, borrowed: [] }
+    const MAX_BORROW = 5;
+
+    // DOM
+    const bookListEl = document.getElementById('book-list');
+    const borrowedListEl = document.getElementById('borrowed-list');
+    const borrowForm = document.getElementById('borrow-form');
+    const userIdInput = document.getElementById('user-id');
+    const passwordInput = document.getElementById('password');
+    const bookIdInput = document.getElementById('book-id');
+    const lengthSelect = document.getElementById('length');
+    const clearBtn = document.getElementById('clear');
+    const countInfo = document.getElementById('count-info');
+
+    // helpers
+    function renderBooks() {
+      bookListEl.innerHTML = '';
+      books.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'book';
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.innerHTML = `<strong>${b.title}</strong><div class="small muted">${b.author} — ${b.id}</div>`;
+        const right = document.createElement('div');
+
+        const avail = document.createElement('span');
+        avail.className = 'small';
+        avail.textContent = b.available ? 'Available' : 'Unavailable';
+        avail.style.marginRight = '10px';
+
+        const btn = document.createElement('button');
+        btn.textContent = 'Select';
+        btn.disabled = !b.available;
+        btn.className = b.available ? 'btn-primary' : 'btn-ghost';
+        btn.onclick = () => {
+          bookIdInput.value = b.id;
+          bookIdInput.focus();
+        };
+
+        right.appendChild(avail);
+        right.appendChild(btn);
+
+        div.appendChild(meta);
+        div.appendChild(right);
+        bookListEl.appendChild(div);
+      });
+    }
+
+    function updateBorrowDisplay() {
+      if (!currentUser || currentUser.borrowed.length === 0) {
+        borrowedListEl.innerHTML = '<li class="small muted">No books borrowed yet.</li>';
+      } else {
+        borrowedListEl.innerHTML = '';
+        currentUser.borrowed.forEach(item => {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <div>
+              <div><strong>${item.title}</strong></div>
+              <div class="small muted">${item.author} — ${item.bookId}</div>
+              <div class="small">Due: ${item.dueDate}</div>
+            </div>
+          `;
+          const btn = document.createElement('button');
+          btn.textContent = 'Return';
+          btn.className = 'btn-ghost';
+          btn.onclick = () => returnBook(item.bookId);
+          li.appendChild(btn);
+          borrowedListEl.appendChild(li);
+        });
+      }
+
+      const borrowedCount = currentUser ? currentUser.borrowed.length : 0;
+      countInfo.textContent = `Borrowed: ${borrowedCount} / ${MAX_BORROW}`;
+    }
+
+    function showToast(msg) {
+      // minimal toast using alert for the simple page
+      // replace with custom UI if you want
+      alert(msg);
+    }
+
+    function borrowBook(userId, password, bookId, days) {
+      // simple validation and demo password check
+      if (!userId || !password || !bookId) {
+        showToast('Please fill all fields.');
+        return;
+      }
+      if (password !== demoPassword) {
+        showToast('Incorrect password (demo uses password: "' + demoPassword + '").');
+        return;
+      }
+
+      // create user record if first time
+      if (!currentUser || currentUser.userId !== userId) {
+        currentUser = { userId, borrowed: [] };
+      }
+
+      if (currentUser.borrowed.length >= MAX_BORROW) {
+        showToast('You reached the maximum borrow limit (' + MAX_BORROW + ').');
+        return;
+      }
+
+      const book = books.find(b => b.id === bookId);
+      if (!book) {
+        showToast('Book ID not found.');
+        return;
+      }
+      if (!book.available) {
+        showToast('Book is currently unavailable.');
+        return;
+      }
+      if (currentUser.borrowed.some(x => x.bookId === bookId)) {
+        showToast('You already borrowed that book.');
+        return;
+      }
+
+      // compute due date (YYYY-MM-DD)
+      const due = new Date();
+      due.setDate(due.getDate() + Number(days));
+      const dueStr = due.toISOString().split('T')[0];
+
+      // add to user
+      currentUser.borrowed.push({
+        bookId: book.id,
+        title: book.title,
+        author: book.author,
+        dueDate: dueStr
+      });
+
+      // mark book unavailable
+      book.available = false;
+
+      renderBooks();
+      updateBorrowDisplay();
+      showToast(`Borrowed "${book.title}" — due ${dueStr}`);
+    }
+
+    function returnBook(bookId) {
+      if (!currentUser) return;
+      const idx = currentUser.borrowed.findIndex(b => b.bookId === bookId);
+      if (idx === -1) return;
+      const item = currentUser.borrowed.splice(idx, 1)[0];
+      // mark available again
+      const bk = books.find(x => x.id === bookId);
+      if (bk) bk.available = true;
+      renderBooks();
+      updateBorrowDisplay();
+      showToast(`Returned "${item.title}".`);
+    }
+
+    // init
+    renderBooks();
+    updateBorrowDisplay();
+
+    // events
+    borrowForm.addEventListener('submit', e => {
+      e.preventDefault();
+      borrowBook(userIdInput.value.trim(), passwordInput.value, bookIdInput.value.trim(), lengthSelect.value);
+      borrowForm.reset();
+      // keep user id for convenience
+      userIdInput.value = currentUser ? currentUser.userId : '';
+    });
+
+    clearBtn.addEventListener('click', () => {
+      borrowForm.reset();
+    });
+  </script>
+</body>
+</html>
+

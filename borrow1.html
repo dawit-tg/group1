@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Borrow</title>
+        <link rel="stylesheet" href="heraricy.css">
+        <style>
+        *{
+          margin: 0;
+          padding: 0;
+          box-sizing:border-box;
+         }
+         .header_content{
+              width: 100%;
+              height: 140px;
+             background-color: whitesmoke;
+              background-repeat: no-repeat;
+          
+            }
+           .header_content  img{
+                width: 70px;
+                height: 60px;
+                border-radius: 50%;
+                margin-left: 10px;
+                margin-bottom: 100px; 
+                background-size: cover; 
+              
+            }
+         .header_content h1{
+                font-size: 20px;
+                  text-align: center;
+                  font-family:cursive;
+                  color: darkorange;
+                 margin-top: 0px;
+            }
+         .left-side{
+            background-color:white;
+            width: 18vw;
+            color: white;
+            min-height: 78vh;
+            padding: 15px;
+            overflow-y: auto;
+            border-radius: 0 15px 15px 0;
+            left: 0px;
+            position: fixed;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30%;
+           border: none;
+            
+         }
+         .left-side ul ul li a:active  {
+          background-color: green;
+        }
+         
+            .left-side ul {
+                 list-style-type: none;
+               }
+            .left-side input[type="checkbox"] {
+                    display: none;
+             }
+            .left-side label,
+            .left-side a {
+                     display: block;
+                     padding: 10px;
+                     color: black;
+                     text-decoration: none;
+                     cursor: pointer;
+                     transition: background 0.3s;
+                     position: relative;
+                    }
+            .left-side ul ul {
+                      margin-left: 20px;
+                      max-height: 0;
+                      overflow: hidden;
+                      background: chocolate
+                      transition: max-height 0.3s ease;
+                    }
+                    
+        .left-side label:hover,
+        .left-side  a:hover {
+            background: #575757;
+        }
+
+       .left-side a.active {
+            background-color: #1e90ff;
+            font-weight: bold;
+            border-left: 5px solid #00bcd4;
+        }
+
+       .left-side ul ul li a {
+            font-size: 0.95em;
+            background: whitesmoke;
+           box-shadow: 5px 0px 8px black;
+           border-radius: 10px 0 0 0px;
+           padding: 20px;
+        }
+        .left-side input[type="checkbox"]:checked+label+ul {
+            max-height: 500px;
+        }
+
+       .left-side  label::after {
+            content: "▸";
+            position: absolute;
+            right: 20px;
+            transition: transform 0.1s;
+        }
+
+       .left-side input[type="checkbox"]:checked+label::after {
+            transform: rotate(90deg);
+        }
+
+       .center_content{
+        width: 72vw;
+        margin-left: 23vw;
+        border-radius: 15px 0px  0px 15px;
+        background-position-x: right;
+   
+       
+        margin-top: 2vw;
+       }
+       .center_content h2{
+        text-align: center;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        color: rgb(245, 105, 5);
+       }
+
+       .center_content img{
+        width: 28vw;
+        height: 20vw;
+        box-shadow: 1px 0px 5px grey;
+        margin:10px 30px 50px 0px;
+        padding: 40px 30px 30px 0px;
+        border-radius: 15px 0 0 15px;
+        margin-top: 20vw;
+       }
+      
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 550px;
+            margin-left: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .form-container input,
+        .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #4a7cf5;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .form-container button:hover {
+            background: #2658db;
+        }
+
+        #bookList div {
+            background:white;
+            padding:10px;
+            margin:5px 0;
+            border-radius:8px;
+        }
+        
+     
+    
+
+      
+      
+       
+    
+       
+      </style>
+    </head>
+    <body>
+        <header class="header_content">
+             <div class="dropdown">
+               <button class="dropbtn ">menu</button>
+                <div class="dropdown-content">
+                    <a href="#">Logout</a>
+                    <a href="#">Profile</a>
+                    <a href="#">Setting</a>
+                </div>
+             </div>
+               <h1>Digital Library Mangnment System</h1>
+             <div class="logo">
+                 <a class ="imga" href="index1.html"><img src="devo8.png" alt="the image doesen't set"> </a>
+                 
+             </div>
+             
+            
+        </header>
+        <section>
+          <div class="left-side">
+               <div class="home">
+                <a href="index1.html">Home</a>
+                <a href="register_form.html">Registeration </a>
+                <a href="book_list.html">Books</a>
+             </div>
+                <ul>
+                  <input type="checkbox" id="dashbord">
+                  <label for="dashbord">Dashbord</label>
+                  <ul>
+                    <li><a href="#">Show Borrowed books</a></li>
+                    <li><a href="#">Reading history</a></li>
+                    <li><a href="#">Admin Dashbord</a></li>
+                  </ul>
+               </ul>
+       </div>
+       
+       <div class="center_content">
+        
+        
+    <div class="form-container">
+        <h2 style="text-align:center;">Borrow a Book</h2>
+
+        <label>User Name:</label>
+        <input id="user" type="text" placeholder="Enter username">
+
+        <label>Password:</label>
+        <input id="pass" type="password" placeholder="Enter password">
+
+        <label>Book ID:</label>
+        <input id="book" type="text" placeholder="Enter book ID">
+
+        <label>Borrow Days:</label>
+        <select id="days">
+            <option value="7">7 days</option>
+            <option value="14" selected>14 days</option>
+            <option value="21">21 days</option>
+        </select>
+
+        <button onclick="borrowBook()">Borrow</button>
+    </div>
+
+    <div class="form-container" style="margin-top:25px;">
+        <div id="bookList"></div>
+    </div>
+
+    <div class="form-container" style="margin-top:25px;">
+        <h3>Your Borrowed Books</h3>
+        <ul id="borrowList">
+            <li>No borrowed books yet.</li>
+        </ul>
+    </div>
+
+<script>
+    const correctPassword = "group1";
+
+    let books = [
+        { id: "B101", title: "c++" },
+        { id: "B102", title: "java" },
+        { id: "B103", title: "Algorithm" },
+        { id: "B104", title: "dataase" },
+        { id: "B105", title: "maths" },
+        { id: "B106", title: "physics" },
+        { id: "B107", title: "chemistry" },
+        { id: "B108", title: "biology" }
+    ];
+
+    let borrowedBooks = [];
+
+    function loadBooks() {
+        const list = document.getElementById("bookList");
+        list.innerHTML = "";
+        books.forEach(b => {
+            list.innerHTML += `
+                <div><strong>${b.id}</strong> — ${b.title}</div>
+            `;
+        });
+    }
+    loadBooks();
+
+    function borrowBook() {
+        const user = document.getElementById("user").value;
+        const pass = document.getElementById("pass").value;
+        const book = document.getElementById("book").value;
+        const days = document.getElementById("days").value;
+
+        if (!user || !pass || !book) {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        if (pass !== correctPassword) {
+            alert("Incorrect password");
+            return;
+        }
+
+        const found = books.find(b => b.id === book);
+        if (!found) {
+            alert("Book ID does not exist!");
+            return;
+        }
+
+        let due = new Date();
+        due.setDate(due.getDate() + Number(days));
+        let dueDate = due.toISOString().split("T")[0];
+
+        borrowedBooks.push(`${found.title} (${found.id}) — Due: ${dueDate}`);
+        updateBorrowList();
+
+        alert("Book borrowed successfully!");
+    }
+
+    function updateBorrowList() {
+        const list = document.getElementById("borrowList");
+        list.innerHTML = "";
+        borrowedBooks.forEach(b => {
+            list.innerHTML += `<li>${b}</li>`;
+        });
+    }
+</script>
+   
+       </div>
+    </section>
+  </body>
+</html>

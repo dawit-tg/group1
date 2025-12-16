@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>group work</title>
+    <link rel="stylesheet" href="heraricy.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        header {
+            width: 100%;
+            height: 10vh;
+            background-color: blue;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-left .logo {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+        .user-menu {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .user-menu .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            margin-right: 8px;
+            border: 2px solid #fff;
+        }
+        .user-submenu {
+            position: absolute;
+            right: 0;
+            top: 38px;
+            background: #2c1a1a;
+            list-style: none;
+            border-radius: 6px;
+            overflow: hidden;
+            min-width: 160px;
+            display: none;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: 0.2s ease;
+        }
+        .user-menu:hover .user-submenu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .user-submenu li a {
+            padding: 10px 15px;
+            display: block;
+            color: white;
+            text-decoration: none;
+        }
+        aside {
+            background-color: rgb(66, 51, 38);
+            width: 300px;
+            height: 750px;
+            margin-top: 20px;
+            border-radius: 0px 20px 20px 0px;
+        }
+        aside a { 
+            color: white; 
+            display: block; 
+            padding: 10px; 
+            text-decoration: none;
+        }
+        aside a:hover { background: #575757; }
+
+        article {
+            background: #f2f2f2;
+            width: calc(100% - 340px);
+            min-height: 750px;
+            float: right;
+            left: 340px;
+            border-radius: 20px 0 0 20px;
+            padding: 25px;
+            position: absolute;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 550px;
+            margin: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .form-container input,
+        .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #4a7cf5;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .form-container button:hover {
+            background: #2658db;
+        }
+
+        #bookList div {
+            background:white;
+            padding:10px;
+            margin:5px 0;
+            border-radius:8px;
+        }
+
+        body { background-color: blanchedalmond; }
+    </style>
+</head>
+
+<body>
+
+
+
+<section>
+
+<article>
+
+    <div class="form-container">
+        <h2 style="text-align:center;">Borrow a Book</h2>
+
+        <label>User Name:</label>
+        <input id="user" type="text" placeholder="Enter username">
+
+        <label>Password:</label>
+        <input id="pass" type="password" placeholder="Enter password">
+
+        <label>Book ID:</label>
+        <input id="book" type="text" placeholder="Enter book ID">
+
+        <label>Borrow Days:</label>
+        <select id="days">
+            <option value="7">7 days</option>
+            <option value="14" selected>14 days</option>
+            <option value="21">21 days</option>
+        </select>
+
+        <button onclick="borrowBook()">Borrow</button>
+    </div>
+
+    <div class="form-container" style="margin-top:25px;">
+        <div id="bookList"></div>
+    </div>
+
+    <div class="form-container" style="margin-top:25px;">
+        <h3>Your Borrowed Books</h3>
+        <ul id="borrowList">
+            <li>No borrowed books yet.</li>
+        </ul>
+    </div>
+
+<script>
+    const correctPassword = "d.library";
+
+    let books = [
+        { id: "B101", title: "c++" },
+        { id: "B102", title: "java" },
+        { id: "B103", title: "Algorithm" },
+        { id: "B104", title: "dataase" },
+        { id: "B105", title: "maths" },
+        { id: "B106", title: "physics" },
+        { id: "B107", title: "chemistry" },
+        { id: "B108", title: "biology" }
+    ];
+
+    let borrowedBooks = [];
+
+    function loadBooks() {
+        const list = document.getElementById("bookList");
+        list.innerHTML = "";
+        books.forEach(b => {
+            list.innerHTML += `
+                <div><strong>${b.id}</strong> — ${b.title}</div>
+            `;
+        });
+    }
+    loadBooks();
+
+    function borrowBook() {
+        const user = document.getElementById("user").value;
+        const pass = document.getElementById("pass").value;
+        const book = document.getElementById("book").value;
+        const days = document.getElementById("days").value;
+
+        if (!user || !pass || !book) {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        if (pass !== correctPassword) {
+            alert("Incorrect password (demo password = pass)");
+            return;
+        }
+
+        const found = books.find(b => b.id === book);
+        if (!found) {
+            alert("Book ID does not exist!");
+            return;
+        }
+
+        let due = new Date();
+        due.setDate(due.getDate() + Number(days));
+        let dueDate = due.toISOString().split("T")[0];
+
+        borrowedBooks.push(`${found.title} (${found.id}) — Due: ${dueDate}`);
+        updateBorrowList();
+
+        alert("Book borrowed successfully!");
+    }
+
+    function updateBorrowList() {
+        const list = document.getElementById("borrowList");
+        list.innerHTML = "";
+        borrowedBooks.forEach(b => {
+            list.innerHTML += `<li>${b}</li>`;
+        });
+    }
+</script>
+
+</article>
+
+
+</section>
+
+</body>
+</html>
